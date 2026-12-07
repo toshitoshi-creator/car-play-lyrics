@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "CarPlayLyrics",
+    "slug": "carplaylyrics",
+    "version": "1.0.0",
+    "scheme": "carplaylyrics",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": false,
+    "ios": {
+      "bundleIdentifier": "com.toshiyuki.CarPlayLyrics",
+      "appleTeamId": "U83KAKB8XG",
+      "supportsTablet": false,
+      "deploymentTarget": "15.1",
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": ["spotify"],
+        "UIBackgroundModes": ["audio"],
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "plugins": ["./plugins/withCarPlay"]
+  }
+}

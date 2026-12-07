@@ -1,0 +1,32 @@
+{
+  "name": "carplaylyrics",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo run:ios",
+    "ios:device": "expo run:ios --device",
+    "ios:sim": "SPOTIFY_DISABLED=1 expo run:ios",
+    "prebuild": "expo prebuild --platform ios --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+    "android": "expo run:android"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "~54.0.33",
+    "expo-status-bar": "~3.0.9",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-carplay": "^2.4.1-beta.0",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-spotify-remote": "^0.3.10",
+    "zustand": "^5.0.12"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "~19.1.10",
+    "typescript": "~5.9.2"
+  }
+}
