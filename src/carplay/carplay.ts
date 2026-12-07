@@ -57,9 +57,9 @@ function onConnect() {
   lastKey = sectionsKey(sections);
   lastUpdateAt = Date.now();
   template = new ListTemplate({
-    title: 'Lyrics',
+    title: '歌詞',
     sections: toListSections(sections),
-    emptyViewTitleVariants: ['No lyrics'],
+    emptyViewTitleVariants: ['歌詞がありません'],
     // Tapping a row does nothing (it would just show a spinner)
     onItemSelect: async () => {},
   });

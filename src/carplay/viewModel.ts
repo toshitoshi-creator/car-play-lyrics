@@ -44,8 +44,8 @@ export function buildCarPlaySections(input: ViewInput): CarPlaySection[] {
       {
         rows: [
           connected
-            ? { text: 'Nothing is playing', detailText: 'Play a song in Spotify' }
-            : { text: 'Not connected', detailText: 'Connect to Spotify on your iPhone' },
+            ? { text: '再生中の曲がありません', detailText: 'Spotify で曲を再生してください' }
+            : { text: '未接続', detailText: 'iPhone で Spotify に接続してください' },
         ],
       },
     ];
@@ -57,17 +57,17 @@ export function buildCarPlaySections(input: ViewInput): CarPlaySection[] {
   switch (lyrics.status) {
     case 'idle':
     case 'loading':
-      return message('Loading lyrics…');
+      return message('歌詞を読み込み中…');
     case 'instrumental':
-      return message(INSTRUMENTAL_MARK, 'Instrumental track');
+      return message(INSTRUMENTAL_MARK, 'インストゥルメンタル');
     case 'notFound':
-      return message('No lyrics found');
+      return message('歌詞が見つかりません');
     case 'error':
-      return message('Couldn’t load lyrics', 'Check your connection');
+      return message('歌詞を読み込めませんでした', '通信状況を確認してください');
     case 'plain':
       return [
         {
-          header: `${header} (unsynced)`,
+          header: `${header}（同期なし）`,
           rows: lyrics.lines.slice(0, MAX_PLAIN_LINES).map((l) => ({ text: displayText(l.text) })),
         },
       ];

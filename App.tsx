@@ -29,7 +29,7 @@ function Header() {
     <View style={styles.header}>
       <View style={{ flex: 1 }}>
         <Text style={styles.title} numberOfLines={1}>
-          {track?.title ?? 'CarPlay Lyrics'}
+          {track?.title ?? 'CarPlay 歌詞'}
         </Text>
         <Text style={styles.artist} numberOfLines={1}>
           {track?.artist ?? ' '}
@@ -57,20 +57,20 @@ function Footer() {
       {connection.status === 'error' ? <Text style={styles.error}>{connection.message}</Text> : null}
 
       <View style={styles.row}>
-        <Text style={styles.label}>Timing</Text>
-        <Button onPress={() => adjust(-500)}>−0.5s</Button>
-        <Text style={styles.offset}>{(offsetMs / 1000).toFixed(1)}s</Text>
-        <Button onPress={() => adjust(500)}>+0.5s</Button>
-        {offsetMs !== 0 ? <Button onPress={() => setState({ offsetMs: 0 })}>Reset</Button> : null}
+        <Text style={styles.label}>タイミング</Text>
+        <Button onPress={() => adjust(-500)}>−0.5秒</Button>
+        <Text style={styles.offset}>{(offsetMs / 1000).toFixed(1)}秒</Text>
+        <Button onPress={() => adjust(500)}>+0.5秒</Button>
+        {offsetMs !== 0 ? <Button onPress={() => setState({ offsetMs: 0 })}>リセット</Button> : null}
       </View>
 
       <View style={styles.row}>
         {source === 'spotify' ? (
-          <Button onPress={disconnectSpotify}>Disconnect Spotify</Button>
+          <Button onPress={disconnectSpotify}>Spotify を切断</Button>
         ) : source === 'demo' ? (
           <>
-            <Button onPress={toggleDemoPause}>{isPaused ? 'Play' : 'Pause'}</Button>
-            <Button onPress={stopDemo}>End demo</Button>
+            <Button onPress={toggleDemoPause}>{isPaused ? '再生' : '一時停止'}</Button>
+            <Button onPress={stopDemo}>デモ終了</Button>
           </>
         ) : (
           <>
@@ -79,9 +79,9 @@ function Footer() {
               disabled={!isSpotifyAvailable() || connection.status === 'connecting'}
               onPress={connectSpotify}
             >
-              {connection.status === 'connecting' ? 'Connecting…' : 'Connect to Spotify'}
+              {connection.status === 'connecting' ? '接続中…' : 'Spotify に接続'}
             </Button>
-            <Button onPress={startDemo}>Demo</Button>
+            <Button onPress={startDemo}>デモ</Button>
           </>
         )}
       </View>

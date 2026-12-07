@@ -27,18 +27,18 @@ export function LyricsView() {
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   }, [lyrics]);
 
-  if (!hasTrack) return <Message text="Nothing is playing" sub="Connect to Spotify or try the demo" />;
+  if (!hasTrack) return <Message text="再生中の曲がありません" sub="Spotify に接続するか、デモを試してください" />;
 
   switch (lyrics.status) {
     case 'idle':
     case 'loading':
-      return <Message text="Loading lyrics…" />;
+      return <Message text="歌詞を読み込み中…" />;
     case 'instrumental':
-      return <Message text="♪" sub="Instrumental track" />;
+      return <Message text="♪" sub="インストゥルメンタル" />;
     case 'notFound':
-      return <Message text="No lyrics found" sub="Not registered on LRCLIB" onRetry={retryLyrics} />;
+      return <Message text="歌詞が見つかりません" sub="LRCLIB に登録されていません" onRetry={retryLyrics} />;
     case 'error':
-      return <Message text="Couldn't load lyrics" sub={lyrics.message} onRetry={retryLyrics} />;
+      return <Message text="歌詞を読み込めませんでした" sub={lyrics.message} onRetry={retryLyrics} />;
     case 'plain':
     case 'synced': {
       const synced = lyrics.status === 'synced';
@@ -49,7 +49,7 @@ export function LyricsView() {
           contentContainerStyle={styles.content}
           onLayout={(e) => (viewportH.current = e.nativeEvent.layout.height)}
         >
-          {!synced && <Text style={styles.note}>Unsynced lyrics</Text>}
+          {!synced && <Text style={styles.note}>同期なしの歌詞</Text>}
           {lyrics.lines.map((line, i) => {
             const state = !synced ? 'plain' : i === lineIndex ? 'current' : i < lineIndex ? 'past' : 'future';
             return (
@@ -76,7 +76,7 @@ function Message({ text, sub, onRetry }: { text: string; sub?: string; onRetry?:
       {sub ? <Text style={styles.messageSub}>{sub}</Text> : null}
       {onRetry ? (
         <Pressable onPress={onRetry} style={styles.retry}>
-          <Text style={styles.retryText}>Retry</Text>
+          <Text style={styles.retryText}>再読み込み</Text>
         </Pressable>
       ) : null}
     </View>

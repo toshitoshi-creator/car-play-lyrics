@@ -117,11 +117,11 @@ async function loadSession(): Promise<SavedSession | null> {
 export async function connectSpotify(): Promise<void> {
   const sp = loadSpotify();
   if (!sp) {
-    setState({ connection: { status: 'error', message: 'This build does not include Spotify (simulator build?)' } });
+    setState({ connection: { status: 'error', message: 'このビルドには Spotify が含まれていません（シミュレータ用ビルド？）' } });
     return;
   }
   if (!SPOTIFY_CLIENT_ID) {
-    setState({ connection: { status: 'error', message: 'Set EXPO_PUBLIC_SPOTIFY_CLIENT_ID in .env' } });
+    setState({ connection: { status: 'error', message: '.env に EXPO_PUBLIC_SPOTIFY_CLIENT_ID を設定してください' } });
     return;
   }
 

@@ -13,11 +13,18 @@
       "supportsTablet": false,
       "deploymentTarget": "15.1",
       "infoPlist": {
-        "LSApplicationQueriesSchemes": ["spotify"],
-        "UIBackgroundModes": ["audio"],
+        "CFBundleDisplayName": "CarPlay歌詞",
+        "LSApplicationQueriesSchemes": [
+          "spotify"
+        ],
+        "UIBackgroundModes": [
+          "audio"
+        ],
         "ITSAppUsesNonExemptEncryption": false
       }
     },
-    "plugins": ["./plugins/withCarPlay"]
+    "plugins": [
+      "./plugins/withCarPlay"
+    ]
   }
 }

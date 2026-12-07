@@ -78,7 +78,7 @@ npm run ios:sim
 ```
 
 1. シミュレータのメニューで **I/O → External Displays → CarPlay** を選ぶと、CarPlay の画面が開きます
-2. iPhone 側でアプリの「Demo」を押すと、両方の画面で歌詞が流れます
+2. iPhone 側でアプリの「デモ」を押すと、両方の画面で歌詞が流れます
 
 ### B. iPhone 実機（Spotify）
 
@@ -92,7 +92,7 @@ npm run prebuild
 npm run ios:device
 ```
 
-1. アプリで「Connect to Spotify」をタップする
+1. アプリで「Spotify に接続」をタップする
 2. Spotify アプリでログインを許可すると、アプリに戻って歌詞が表示されます
 
 実機と CarPlay の組み合わせは、Xcode の Additional Tools に入っている **CarPlay Simulator**（Mac 用アプリ）に iPhone を USB でつないで試せます。
@@ -108,7 +108,7 @@ npm run ios:device
 - **旧アーキテクチャ（`newArchEnabled: false`）でビルドしています**。`react-native-carplay` は New Architecture（ブリッジなし）だと接続イベントが JS に届かない実装です。`react-native-spotify-remote`（2022年が最終更新）も旧アーキテクチャ向けです。
   - Expo SDK 54 は旧アーキテクチャが使える最後の SDK です。SDK 55 以降に上げる場合は、この2つのライブラリを置き換えるか修正する必要があります。
 - `@react-native-async-storage/async-storage` v3 は New Architecture 専用なので、v2.2.0 を使っています。
-- Spotify は再生・一時停止・シーク時にしかイベントを送らないので、再生位置は「最後に受け取った位置 + 経過時間」で計算しています。さらに5秒ごとに Spotify に問い合わせてずれを直しています。ずれる場合は画面下の「Timing」で ±0.5秒ずつ調整できます。
+- Spotify は再生・一時停止・シーク時にしかイベントを送らないので、再生位置は「最後に受け取った位置 + 経過時間」で計算しています。さらに5秒ごとに Spotify に問い合わせてずれを直しています。ずれる場合は画面下の「タイミング」で ±0.5秒ずつ調整できます。
 - 歌詞は曲ごとに AsyncStorage にキャッシュします（見つからなかった曲は1日後に再検索）。
 
 ## 開発コマンド

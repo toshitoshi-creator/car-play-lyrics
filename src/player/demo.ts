@@ -7,28 +7,28 @@ import type { Track } from './types';
 
 export const DEMO_TRACK: Track = {
   id: 'demo:night-drive',
-  title: 'Night Drive (Demo)',
-  artist: 'CarPlay Lyrics',
-  album: 'Demo',
+  title: 'ナイトドライブ（デモ）',
+  artist: 'CarPlay 歌詞',
+  album: 'デモ',
   durationMs: 64_000,
 };
 
 const DEMO_LRC = `
 [00:00.00]
-[00:03.00]Leaving town behind, headlights on
-[00:07.50]White lines rushing past, ticking time
-[00:12.00]The radio hums some song I don't know
-[00:16.50]I sing along with only the chorus
+[00:03.00]ヘッドライトつけて 街を抜け出す
+[00:07.50]流れる白線 刻むリズム
+[00:12.00]ラジオから知らない歌が聞こえる
+[00:16.50]サビだけ一緒に口ずさんでる
 [00:21.00]
-[00:24.00]Signal turns blue, the city sinks away
-[00:28.50]Clouds in the rear-view, slowly fading
-[00:33.00]Where this road ends, nobody knows
-[00:37.50]That's fine, let's just keep on going
+[00:24.00]青に変わる信号 遠ざかる街
+[00:28.50]ミラーの中の雲 ゆっくり消えてく
+[00:33.00]この道の先は 誰も知らない
+[00:37.50]それでいいさ このまま走ろう
 [00:42.00]
-[00:45.00]Night drive, carry me along
-[00:49.50]Wherever this melody's going
-[00:54.00]Night drive, till the morning comes
-[00:58.50]Just one more song
+[00:45.00]ナイトドライブ 運んでいって
+[00:49.50]このメロディの行く先まで
+[00:54.00]ナイトドライブ 朝が来るまで
+[00:58.50]あと一曲だけ
 `;
 
 export const DEMO_LINES: LyricLine[] = parseLrc(DEMO_LRC);

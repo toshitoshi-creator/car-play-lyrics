@@ -9,7 +9,7 @@ const lines = parseLrc(['[00:01.00]1', '[00:02.00]2', '[00:03.00]', '[00:04.00]4
 
 test('when nothing is playing, shows a message based on connection state', () => {
   const s = buildCarPlaySections({ track: null, lyrics: { status: 'idle' }, lineIndex: -1, connected: false });
-  assert.equal(s[0].rows[0].text, 'Not connected');
+  assert.equal(s[0].rows[0].text, '未接続');
 });
 
 test('synced: shows 1 line before and 3 after, with the current line marked isPlaying', () => {
