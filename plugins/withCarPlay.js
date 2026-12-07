@@ -34,9 +34,16 @@ const BRIDGING_IMPORTS = `${BRIDGING_MARKER}
 #import "SpotifyURLHandler.h"
 `;
 
+// With CARPLAY_ENTITLEMENT=0, build without the entitlement.
+// Signing fails on a physical iPhone until Apple has approved the CarPlay entitlement, so use this to test only the iPhone screen.
+// (The CarPlay screen won't appear on a physical device. The simulator works either way.)
 const withCarPlayEntitlement = (config) =>
   withEntitlementsPlist(config, (cfg) => {
-    cfg.modResults['com.apple.developer.carplay-audio'] = true;
+    if (process.env.CARPLAY_ENTITLEMENT === '0') {
+      delete cfg.modResults['com.apple.developer.carplay-audio'];
+    } else {
+      cfg.modResults['com.apple.developer.carplay-audio'] = true;
+    }
     return cfg;
   });
 

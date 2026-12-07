@@ -95,6 +95,22 @@ npm run ios:device
 1. アプリで「Spotify に接続」をタップする
 2. Spotify アプリでログインを許可すると、アプリに戻って歌詞が表示されます
 
+**署名エラーが出るとき**（`Provisioning profile ... doesn't include the com.apple.developer.carplay-audio entitlement` など）: Apple から CarPlay entitlement の承認を受けていないと、この entitlement 付きでは実機用の署名ができません。承認されるまでは、entitlement なしでビルドして iPhone 画面だけ確認できます（実機の CarPlay にはアプリが出ません）。
+
+```bash
+CARPLAY_ENTITLEMENT=0 npm run prebuild
+```
+
+```bash
+npm run ios:device
+```
+
+初めて実機に入れるときの準備:
+
+- iPhone の **設定 → プライバシーとセキュリティ → デベロッパモード** をオンにする（再起動あり）
+- 無料の Apple ID で署名した場合は、**設定 → 一般 → VPN とデバイス管理** で開発元を信頼する
+- `npm run ios:device` で iPhone が一覧に出ないときは、USB でつないで「このコンピュータを信頼」を許可する
+
 実機と CarPlay の組み合わせは、Xcode の Additional Tools に入っている **CarPlay Simulator**（Mac 用アプリ）に iPhone を USB でつないで試せます。
 
 ## 注意: 実際の車で使うには
